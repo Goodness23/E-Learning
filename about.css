@@ -1,0 +1,107 @@
+/* Sets the :root variables again so this page can use them */
+:root {
+    --color-white: #FFFFFF;
+    --color-dark-gray: #333;
+    --color-darker-gray: #3A3A3A;
+    --color-pink: #F72585;
+    --color-bg-light: #F0F0F0;
+    --color-border-light: #D3D0D0;
+    --color-hero-peach: #FCDCA4;
+  }
+  
+  /* Styles for the "active" link in the nav bar */
+  header nav a.active {
+    color: var(--color-pink);
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-pink);
+    padding-bottom: 2px;
+  }
+  
+  /* Main content container for the "About" page */
+  .about-container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    background-color: var(--color-white);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    line-height: 1.7;
+  }
+  
+  .about-container h2 {
+    color: var(--color-pink);
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .about-container .subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  
+  .about-container h3 {
+    color: var(--color-darker-gray);
+    font-size: 1.6rem;
+    border-bottom: 2px solid var(--color-bg-light);
+    padding-bottom: 8px;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .about-container p {
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
+  
+  /* Simple list styling for features */
+  .about-container ul {
+    margin-left: 20px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .about-container ul li {
+    margin-bottom: 0.75rem;
+  }
+  
+  /*
+   * --- NEW STYLES FOR TEAM LIST ---
+   * This makes your team list look much cleaner 
+   */
+  .team-list {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  
+  .team-list li {
+    font-size: 1.1rem;
+    background-color: var(--color-bg-light);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--color-hero-peach);
+    display: flex; /* Aligns items nicely */
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px; /* Adds spacing between items */
+  }
+  
+  .team-list .name {
+    font-weight: 600;
+    color: var(--color-darker-gray);
+  }
+  
+  .team-list .matric {
+    color: #555;
+    font-size: 0.95rem;
+  }
+  
+  .team-list .role {
+    color: var(--color-pink);
+    font-weight: 500;
+    font-style: italic;
+  }

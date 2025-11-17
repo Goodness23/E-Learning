@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning Portal (Mini): Learn, Watch, and Test</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <header>
+    <h1>🎓 E-Learning Portal (Mini)</h1>
+    <nav>
+      <ul>
+        <li><a href="#" id="homeLink">Home</a></li>
+        <li><a href="#" id="coursesLink">Courses</a></li>
+        <li><a href="#" id="quizLink">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Learn, Watch, and Test: Your Structured Path to Practical Skills</h2>
+      <p>A focused platform built by a student, for students. Dive into organized ICT courses, video lessons, and quiz simulations to test your knowledge easily.</p>
+      <button id="learnMoreBtn">Explore Courses</button>
+    </div>
+  </section>
+  
+  <section class="features">
+    <div class="feature-grid">
+        <div class="feature-card">
+            <span class="icon">📚</span>
+            <h3>Structured Learning</h3>
+            <p>Courses are organized into clear categories (Programming, Design, ICT Basics) so you always know where to start.</p>
+        </div>
+        <div class="feature-card">
+            <span class="icon">▶️</span>
+            <h3>Watch & Master</h3>
+            <p>Visual learning is key. Every topic includes video lessons you can watch, pause, and review at your own pace.</p>
+        </div>
+        <div class="feature-card">
+            <span class="icon">✅</span>
+            <h3>Test Your Knowledge</h3>
+            <p>Use our quiz simulation feature to check your understanding and gain confidence before exams.</p>
+        </div>
+    </div>
+  </section>
+  <section class="featured-courses">
+    <h2>Popular Courses to Start With</h2>
+    <p class="section-subtitle">Jump straight into the most in-demand practical skills.</p>
+    <div class="course-grid">
+      <div class="course-card" onclick="selectCourse(1)">
+        <p class="category">Programming</p>
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, and JS to build interactive websites. The foundational skills for the digital world.</p>
+        <button>View Course</button>
+      </div>
+      <div class="course-card" onclick="selectCourse(2)">
+        <p class="category">ICT Basics</p>
+        <h3>Cyber Security</h3>
+        <p>Protect digital assets and network infrastructure using threat modeling and ethical hacking techniques.</p>
+        <button>View Course</button>
+      </div>
+      <div class="course-card" onclick="selectCourse(5)">
+        <p class="category">Graphics</p>
+        <h3>Graphic Design (Photoshop)</h3>
+        <p>Master digital image manipulation, photo retouching, and professional visual composition.</p>
+        <button>View Course</button>
+      </div>
+    </div>
+  </section>
+  <section class="story-hook">
+    <div class="story-content">
+        <span class="icon">💡</span>
+        <h2>The Challenge of Disorganized Learning</h2>
+        <p>The core struggle isn't a lack of drive to learn; it's the **frustration of disjointed resources**. Many students find themselves bouncing between random online tutorials and disorganized Telegram groups, desperately trying to connect academic theory with practical, real-world skills.</p>
+        <p>This E-Learning Portal was built to solve that problem, offering a simple, structured path where **clarity, video lessons, and quiz simulations** make effective learning achievable for everyone.</p>
+    </div>
+  </section>
+  <main id="content"></main>
+
+  <footer>
+    <p>Develop by Group Nine (9), FUNAAB ICT Students | Learn, Watch, Test. &copy; 2025</p>
+  </footer>
+
+  <script src="home.js"></script>
+</body>
+</html>
+

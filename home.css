@@ -1,0 +1,461 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    }
+    
+    /* --- CSS Color Variables (Added Success/Error Colors) --- */
+    :root {
+    --color-white: #FFFFFF;
+    --color-dark-gray: #333;
+    --color-darker-gray: #3A3A3A; /* Headings */
+    --color-pink: #F72585; /* Main Action Color (Primary) */
+    --color-bg-light: #F0F0F0; /* Main Body Background */
+    --color-border-light: #D3D0D0; /* Border/Hover Gray */
+    --color-hero-peach: #FCDCA4;
+    --color-hero-green: #D3E6A5;
+    --color-success: #4CAF50; /* New: Green for correct answer/success */
+    --color-error: #f44336; /* New: Red for incorrect answer/error */
+    }
+    /* -------------------------------------------------------- */
+    
+    body {
+    background-color: var(--color-bg-light);
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+    }
+    
+    /* --- NEW CRITICAL FIX: Use a Body Class for Global State --- */
+    
+    /* 1. When the body HAS the 'content-active' class (set by JS), HIDE the static sections */
+    body.content-active .hero,
+    body.content-active .features,
+    body.content-active .featured-courses,
+    body.content-active .story-hook {
+    display: none !important;
+    }
+    
+    /* 2. When content is active, ensure main#content is styled correctly */
+    body.content-active main#content {
+    /* Ensure it pushes down from the header */
+    padding-top: 1rem;
+    min-height: 80vh; /* Ensure footer stays at the bottom */
+    }
+    /* --- END NEW CRITICAL FIX --- */
+    
+    /* Header */
+    header {
+    background-color: var(--color-white);
+    color: var(--color-dark-gray);
+    padding: 1rem 3rem; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    header h1 {
+    font-size: 1.5rem; 
+    color: var(--color-darker-gray);
+    }
+    
+    nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    }
+    
+    nav a {
+    text-decoration: none;
+    color: var(--color-dark-gray);
+    font-weight: 500;
+    transition: color 0.2s;
+    }
+    
+    nav a:hover {
+    color: var(--color-pink);
+    }
+    
+    /* Hero Section */
+    .hero {
+    background: linear-gradient(135deg, var(--color-hero-peach), var(--color-hero-green));
+    color: var(--color-darker-gray);
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 0 0 2rem 2rem;
+    }
+    
+    .hero h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem); 
+    margin-bottom: 0.75rem;
+    }
+    
+    .hero p {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    margin-bottom: 1.5rem;
+    }
+    
+    /* Base Button Style */
+    button {
+    background-color: var(--color-pink);
+    color: var(--color-white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    min-width: 150px;
+    }
+    
+    button:hover:not(:disabled) { /* Hover styling should not apply to disabled buttons */
+    background-color: var(--color-border-light);
+    color: var(--color-dark-gray);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* --- 1. VALUE PROPOSITION: Features Grid Styles --- */
+    .features {
+    padding: 3rem 2rem;
+    background-color: var(--color-white);
+    text-align: center;
+    border-radius: 15px;
+    max-width: 1200px;
+    margin: -4rem auto 2rem auto; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    }
+    
+    .feature-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-light);
+    transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .feature-card .icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    }
+    
+    .feature-card h3 {
+    color: var(--color-pink);
+    margin-bottom: 0.5rem;
+    }
+    /* --- END FEATURE SECTION STYLES --- */
+    
+    
+    /* --- 2. FEATURED COURSES SECTION STYLES --- */
+    .featured-courses {
+    padding: 4rem 2rem;
+    text-align: center;
+    }
+    
+    .featured-courses h2 {
+    color: var(--color-darker-gray);
+    margin-bottom: 0.5rem;
+    }
+    
+    .section-subtitle {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    }
+    
+    .course-card[onclick]:hover { 
+    cursor: pointer;
+    }
+    /* --- END FEATURED COURSES SECTION STYLES --- */
+    
+    
+    /* --- 3. EMOTIONAL HOOK: Story Hook Section --- */
+    .story-hook {
+    background-color: var(--color-darker-gray);
+    color: var(--color-white);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin: 4rem auto;
+    }
+    
+    .story-content {
+    max-width: 800px;
+    margin: 0 auto;
+    }
+    
+    .story-content .icon {
+    font-size: 3rem;
+    color: var(--color-hero-peach);
+    display: block;
+    margin-bottom: 1rem;
+    }
+    
+    .story-hook h2 {
+    color: var(--color-white);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    }
+    
+    .story-hook p {
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+    }
+    /* --- END EMOTIONAL HOOK --- */
+    
+    
+    /* Course Grid and Cards (Used by both Dynamic and Featured Sections) */
+    #content {
+    /* This will be styled by body.content-active main#content when dynamic content is visible */
+    padding-top: 2rem; 
+    }
+    
+    #content h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-darker-gray);
+    }
+    
+    .course-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 0 2rem;
+    }
+    
+    .course-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: 15px;
+    padding: 1.5rem;
+    width: 280px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    text-align: center;
+    }
+    
+    .course-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-hero-peach);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .course-card .category {
+    font-size: 0.8rem;
+    color: var(--color-pink);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    }
+    
+    /* Lesson View (Video/Outline/Course Landing Page) */
+    .lesson-view {
+    padding: 2rem 2rem;
+    max-width: 1000px;
+    margin: 2rem auto;
+    background-color: var(--color-white);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .lesson-view h2 {
+    text-align: center;
+    color: var(--color-pink);
+    margin-bottom: 1rem;
+    }
+    
+    .lesson-view h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-darker-gray);
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--color-bg-light);
+    padding-bottom: 5px;
+    }
+    
+    .lesson-description {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    }
+    
+    /* Responsive YouTube Embed */
+    .video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    }
+    
+    /* Styling for the Topics List */
+    .topic-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    max-width: 800px;
+    margin: 1rem auto 2rem auto;
+    }
+    
+    .topic-list li {
+    background-color: var(--color-bg-light);
+    border-left: 5px solid var(--color-hero-peach);
+    padding: 0.75rem 1rem;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    font-weight: 500;
+    }
+    
+    /* Footer */
+    footer {
+    background-color: var(--color-white);
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid var(--color-border-light);
+    color: #555;
+    font-size: 0.9rem;
+    }
+    
+    /* --- QUIZ SIMULATION STYLES --- */
+    
+    .quiz-container {
+    max-width: 700px;
+    margin: 3rem auto;
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    }
+    
+    .quiz-container h2 {
+    color: var(--color-pink);
+    margin-bottom: 1.5rem;
+    }
+    
+    .quiz-question {
+    background-color: var(--color-hero-peach);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--color-darker-gray);
+    }
+    
+    .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+    
+    .quiz-options button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background-color: var(--color-bg-light);
+    color: var(--color-dark-gray);
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.1s;
+    text-align: left;
+    min-width: unset;
+    font-weight: 500;
+    }
+    
+    .quiz-options button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+    color: var(--color-dark-gray);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Feedback Styling */
+    .quiz-options button.correct {
+    background-color: var(--color-success);
+    color: var(--color-white);
+    border-color: var(--color-success);
+    }
+    
+    .quiz-options button.incorrect {
+    background-color: var(--color-error);
+    color: var(--color-white);
+    border-color: var(--color-error);
+    }
+    
+    .quiz-navigation {
+    display: flex;
+    justify-content: flex-end; /* Align Next button to the right */
+    margin-top: 2rem;
+    }
+    
+    .quiz-result h3 {
+    color: var(--color-pink);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    }
+    
+    .quiz-result p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+    header {
+    flex-direction: column;
+    padding: 1rem;
+    }
+    header h1 {
+    margin-bottom: 10px;
+    }
+    nav ul {
+    gap: 0.75rem;
+    }
+    .hero {
+    padding: 3rem 1rem;
+    }
+    .lesson-view, .quiz-container {
+    padding: 1rem;
+    margin: 1rem auto;
+    }
+    .features {
+    margin-top: -3rem; 
+    }
+    .feature-grid {
+    gap: 1.5rem;
+    }
+    .feature-card {
+    min-width: 100%;
+    }
+    }
